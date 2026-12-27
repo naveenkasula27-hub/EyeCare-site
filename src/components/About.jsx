@@ -53,6 +53,15 @@ export default function About() {
               );
             })}
           </ul>
+
+          <div className="mt-8">
+            <a
+              href={`tel:${business.phoneTel}`}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent hover:bg-accent-dark text-white font-semibold shadow-md transition-transform hover:-translate-y-0.5"
+            >
+              Book an Appointment with Dr. Manne
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

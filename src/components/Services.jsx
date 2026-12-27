@@ -1,6 +1,7 @@
 import { services } from "../data/site";
 import { img } from "../assets/images";
 import Reveal from "./Reveal";
+import BookCTA from "./BookCTA";
 
 export default function Services() {
   return (
@@ -46,6 +47,13 @@ export default function Services() {
             );
           })}
         </div>
+
+        <Reveal className="mt-14">
+          <BookCTA
+            title="Not Sure Which Service You Need?"
+            subtitle="Call or WhatsApp us and we'll guide you to the right checkup."
+          />
+        </Reveal>
       </div>
     </section>
   );

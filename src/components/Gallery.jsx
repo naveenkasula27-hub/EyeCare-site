@@ -3,6 +3,7 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { galleryImages } from "../data/site";
 import { img } from "../assets/images";
 import Reveal from "./Reveal";
+import BookCTA from "./BookCTA";
 
 export default function Gallery() {
   const [active, setActive] = useState(null);
@@ -38,6 +39,13 @@ export default function Gallery() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-14">
+          <BookCTA
+            title="Like What You See?"
+            subtitle="Book a visit and experience it in person."
+          />
+        </Reveal>
       </div>
 
       {active !== null && (
