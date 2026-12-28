@@ -47,10 +47,12 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap gap-4">
             <a
-              href={`tel:${business.phoneTel}`}
+              href={business.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent hover:bg-accent-dark text-white font-semibold shadow-lg shadow-accent/30 transition-transform hover:-translate-y-0.5"
             >
-              <Phone size={18} /> Call to Book
+              <Phone size={18} /> Book Appointment
             </a>
             <a
               href={`https://wa.me/${business.whatsapp}?text=Hi%2C%20I%27d%20like%20to%20book%20an%20eye%20checkup%20at%20Anand%20Super%20Speciality%20Eye%20Hospital.`}

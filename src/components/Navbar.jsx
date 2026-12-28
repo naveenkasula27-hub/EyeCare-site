@@ -68,7 +68,9 @@ export default function Navbar() {
 
         <div className="hidden lg:flex items-center gap-3">
           <a
-            href={`tel:${business.phoneTel}`}
+            href={business.bookingUrl}
+            target="_blank"
+            rel="noreferrer"
             className="px-5 py-2.5 rounded-full bg-accent hover:bg-accent-dark text-white font-semibold text-sm transition-colors shadow-sm"
           >
             Book Appointment
@@ -96,10 +98,12 @@ export default function Navbar() {
             ))}
           </ul>
           <a
-            href={`tel:${business.phoneTel}`}
+            href={business.bookingUrl}
+            target="_blank"
+            rel="noreferrer"
             className="mt-4 block text-center px-5 py-3 rounded-full bg-accent text-white font-semibold"
           >
-            Call to Book
+            Book Appointment
           </a>
         </div>
       )}

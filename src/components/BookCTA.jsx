@@ -3,7 +3,7 @@ import { business } from "../data/site";
 
 export default function BookCTA({
   title = "Ready to Book Your Appointment?",
-  subtitle = "Call or WhatsApp us — we'll confirm your slot the same day.",
+  subtitle = "Pick a slot online, or call/WhatsApp us — we'll confirm the same day.",
   className = "",
 }) {
   return (
@@ -18,10 +18,12 @@ export default function BookCTA({
       </div>
       <div className="flex gap-3 shrink-0">
         <a
-          href={`tel:${business.phoneTel}`}
+          href={business.bookingUrl}
+          target="_blank"
+          rel="noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-semibold transition-colors"
         >
-          <Phone size={18} /> Call to Book
+          <Phone size={18} /> Book Appointment
         </a>
         <a
           href={`https://wa.me/${business.whatsapp}?text=Hi%2C%20I%27d%20like%20to%20book%20an%20eye%20checkup%20at%20Anand%20Super%20Speciality%20Eye%20Hospital.`}
