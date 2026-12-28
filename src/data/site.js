@@ -38,7 +38,7 @@ export const business = {
   mapsQuery: "Anand+super+speciality+eye+hospital+Medak",
   mapsEmbedQuery: "Anand super speciality eye hospital, M.G. Road, Medak, Telangana",
   instagram: "https://www.instagram.com/anand_eye_hospital_medak/",
-  bookingUrl: "https://booking.unitywebworks.com/anand-super-speciality-eye-hospital/book",
+  bookingApi: "https://booking.unitywebworks.com/api/anand-super-speciality-eye-hospital",
   stats: [
     { label: "Google Rating", value: "4.9/5" },
     { label: "Happy Patients", value: "1000+" },

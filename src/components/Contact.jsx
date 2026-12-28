@@ -1,14 +1,77 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Phone, MapPin, Clock, Mail, CheckCircle2 } from "lucide-react";
 import { business } from "../data/site";
 import Reveal from "./Reveal";
 
+const REASONS = [
+  "Routine Eye Checkup",
+  "Cataract Consultation",
+  "Retina / Diabetic Eye Checkup",
+  "Pediatric Eye Exam",
+  "Other",
+];
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate()
+  ).padStart(2, "0")}`;
+}
+
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [reason, setReason] = useState(REASONS[0]);
+  const [date, setDate] = useState(todayStr());
+  const [slot, setSlot] = useState(null);
+  const [slots, setSlots] = useState([]);
+  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    setLoadingSlots(true);
+    setSlot(null);
+    fetch(`${business.bookingApi}/available-slots?date=${date}`)
+      .then((r) => r.json())
+      .then((data) => setSlots(Array.isArray(data) ? data : []))
+      .catch(() => setSlots([]))
+      .finally(() => setLoadingSlots(false));
+  }, [date]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (!slot) {
+      setError("Please pick a time slot.");
+      return;
+    }
+    setError("");
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${business.bookingApi}/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer_name: name,
+          customer_phone: phone,
+          service_name: reason,
+          appointment_date: date,
+          appointment_slot: slot,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Could not book that slot. Please try another.");
+        setSubmitting(false);
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError("Something went wrong. Please call or WhatsApp us instead.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -96,17 +159,10 @@ export default function Contact() {
             {submitted ? (
               <div className="h-full flex flex-col items-center justify-center text-center bg-brand-light rounded-2xl p-10">
                 <CheckCircle2 className="text-brand" size={48} />
-                <h3 className="mt-4 text-xl font-bold text-ink">Request Received</h3>
+                <h3 className="mt-4 text-xl font-bold text-ink">Appointment Booked!</h3>
                 <p className="mt-2 text-gray-600 text-sm max-w-xs">
-                  This is a demo form preview — no data is sent or stored. Please call or
-                  WhatsApp us directly to confirm your appointment.
+                  You'll get a WhatsApp confirmation on {phone} shortly. See you then!
                 </p>
-                <a
-                  href={`tel:${business.phoneTel}`}
-                  className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white font-semibold"
-                >
-                  <Phone size={16} /> Call Now
-                </a>
               </div>
             ) : (
               <form
@@ -118,46 +174,81 @@ export default function Contact() {
                   <input
                     required
                     type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand"
                     placeholder="Your name"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-ink">Phone Number</label>
+                  <label className="text-sm font-medium text-ink">WhatsApp Number</label>
                   <input
                     required
                     type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand"
                     placeholder="10-digit mobile number"
                   />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-ink">Reason for Visit</label>
-                  <select className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand">
-                    <option>Routine Eye Checkup</option>
-                    <option>Cataract Consultation</option>
-                    <option>Retina / Diabetic Eye Checkup</option>
-                    <option>Pediatric Eye Exam</option>
-                    <option>Other</option>
+                  <select
+                    value={reason}
+                    onChange={(e) => setReason(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand"
+                  >
+                    {REASONS.map((r) => (
+                      <option key={r}>{r}</option>
+                    ))}
                   </select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-ink">Preferred Day</label>
+                  <label className="text-sm font-medium text-ink">Date</label>
                   <input
-                    type="text"
+                    type="date"
+                    value={date}
+                    min={todayStr()}
+                    onChange={(e) => setDate(e.target.value)}
                     className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand"
-                    placeholder="e.g. This Saturday morning"
                   />
                 </div>
+                <div>
+                  <label className="text-sm font-medium text-ink">Available Times</label>
+                  {loadingSlots ? (
+                    <p className="mt-2 text-sm text-gray-500">Loading slots...</p>
+                  ) : slots.length === 0 ? (
+                    <p className="mt-2 text-sm text-gray-500">No slots found for this date.</p>
+                  ) : (
+                    <div className="mt-2 grid grid-cols-4 gap-2">
+                      {slots.map((s) => (
+                        <button
+                          type="button"
+                          key={s.time}
+                          disabled={s.full}
+                          onClick={() => setSlot(s.time)}
+                          className={`text-xs py-2 rounded-lg border transition-colors ${
+                            s.full
+                              ? "border-gray-200 text-gray-300 line-through cursor-not-allowed"
+                              : slot === s.time
+                              ? "bg-brand text-white border-brand"
+                              : "border-gray-200 text-ink hover:border-brand"
+                          }`}
+                        >
+                          {s.time12}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                {error && <p className="text-sm text-red-600">{error}</p>}
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold transition-colors"
+                  disabled={submitting}
+                  className="w-full py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold transition-colors disabled:opacity-60"
                 >
-                  Request Appointment
+                  {submitting ? "Booking..." : "Request Appointment"}
                 </button>
-                <p className="text-xs text-gray-500 text-center">
-                  Demo preview only — for a real booking please call {business.phoneDisplay}.
-                </p>
               </form>
             )}
           </Reveal>

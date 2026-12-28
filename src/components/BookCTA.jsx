@@ -18,9 +18,7 @@ export default function BookCTA({
       </div>
       <div className="flex gap-3 shrink-0">
         <a
-          href={business.bookingUrl}
-          target="_blank"
-          rel="noreferrer"
+          href="#contact"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-dark text-white font-semibold transition-colors"
         >
           <Phone size={18} /> Book Appointment

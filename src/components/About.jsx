@@ -56,9 +56,7 @@ export default function About() {
 
           <div className="mt-8">
             <a
-              href={business.bookingUrl}
-              target="_blank"
-              rel="noreferrer"
+              href="#contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent hover:bg-accent-dark text-white font-semibold shadow-md transition-transform hover:-translate-y-0.5"
             >
               Book an Appointment with Dr. Manne
