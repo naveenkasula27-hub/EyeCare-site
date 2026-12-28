@@ -209,6 +209,7 @@ export default function Contact() {
                   <select
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
+                    aria-label="Reason for Visit"
                     className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand"
                   >
                     {REASONS.map((r) => (
@@ -223,6 +224,7 @@ export default function Contact() {
                     value={date}
                     min={todayStr()}
                     onChange={(e) => setDate(e.target.value)}
+                    aria-label="Preferred Appointment Date"
                     className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>

@@ -75,10 +75,11 @@ export default function Hero() {
         >
           <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5] md:aspect-square">
             <img
-              src={img("doctor-exam.webp")}
+              src="/hero-doctor-exam.webp"
               alt="Dr. Anand Manne examining a patient's eye with a slit lamp"
               className="w-full h-full object-cover"
               loading="eager"
+              fetchpriority="high"
             />
           </div>
 
