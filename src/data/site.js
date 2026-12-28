@@ -145,18 +145,18 @@ export const services = [
 export const testimonials = [
   {
     quote:
-      "Customer testimonial — replace with a real Google review from the hospital's listing.",
-    name: "Patient name (placeholder)",
+      "I suffered with eye allergy, after Anand sir consultation it was cured within three days. Perfect diagnosis and perfect treatment in our Medak — excellent doctor.",
+    name: "Ashok Kumar Bide",
   },
   {
     quote:
-      "Customer testimonial — replace with a real Google review from the hospital's listing.",
-    name: "Patient name (placeholder)",
+      "I had a wonderful experience at this eye hospital. The reception staff were incredibly welcoming and the check-in process was fast and efficient. Doctor was highly professional, thorough, and patient while answering all of my questions.",
+    name: "Sunny Paul",
   },
   {
     quote:
-      "Customer testimonial — replace with a real Google review from the hospital's listing.",
-    name: "Patient name (placeholder)",
+      "I had an excellent experience. The doctor is highly skilled, professional, and takes the time to explain every aspect of the treatment clearly. The staff is friendly, caring, and ensures patients feel comfortable throughout their visit.",
+    name: "Naveen Nani",
   },
 ];
 
