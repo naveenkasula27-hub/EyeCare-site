@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Phone, MessageCircle, Star } from "lucide-react";
+import { Phone, MessageCircle, Star, CalendarHeart } from "lucide-react";
 import { business } from "../data/site";
 import { img } from "../assets/images";
 
@@ -25,10 +25,16 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <span className="inline-flex items-center gap-2 bg-brand/10 text-brand-dark text-sm font-semibold px-4 py-1.5 rounded-full">
-            <Star size={14} className="fill-accent text-accent" />
-            {business.rating.value}/5 · {business.rating.count}+ Google Reviews
-          </span>
+          <div className="flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-2 bg-brand/10 text-brand-dark text-sm font-semibold px-4 py-1.5 rounded-full">
+              <Star size={14} className="fill-accent text-accent" />
+              {business.rating.value}/5 · {business.rating.count}+ Google Reviews
+            </span>
+            <span className="inline-flex items-center gap-2 bg-accent/15 text-accent-dark text-sm font-semibold px-4 py-1.5 rounded-full">
+              <CalendarHeart size={14} />
+              {business.promo}
+            </span>
+          </div>
 
           <h1 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight text-ink leading-[1.08]">
             See Your World <span className="text-brand">Clearly Again</span>

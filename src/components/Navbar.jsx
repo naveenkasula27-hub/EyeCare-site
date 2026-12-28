@@ -36,6 +36,8 @@ export default function Navbar() {
           <span>★ {business.rating.value}/5 on Google</span>
           <span className="opacity-50">•</span>
           <span>Mon–Sat, 10 AM–7 PM</span>
+          <span className="opacity-50">•</span>
+          <span className="text-accent font-semibold">{business.promo}</span>
         </div>
       </div>
 

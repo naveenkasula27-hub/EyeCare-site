@@ -34,6 +34,7 @@ export const business = {
     { days: "Sunday", time: "Closed" },
   ],
   rating: { value: 4.9, count: 15 },
+  promo: "Every Friday — Free Eye Checkup",
   mapsQuery: "Anand+super+speciality+eye+hospital+Medak",
   mapsEmbedQuery: "Anand super speciality eye hospital, M.G. Road, Medak, Telangana",
   instagram: "https://www.instagram.com/anand_eye_hospital_medak/",
@@ -47,10 +48,10 @@ export const business = {
 
 export const doctor = {
   name: "Dr. Anand Manne",
-  credentials: "MBBS, MS (Ophthalmology)",
-  background: "Ex-AIIMS New Delhi · Ex-LVPEI (L V Prasad Eye Institute)",
+  credentials: "MBBS, DO, DNB, FVRS & UVEA",
+  background: "Vitreo-Retinal Surgeon and Uvea Specialist",
   role: "Founder & Chief Ophthalmologist",
-  bio: "Dr. Anand Manne brings specialist training from two of India's most respected eye-care institutions — AIIMS New Delhi and LV Prasad Eye Institute — to Medak. He leads Anand Super Speciality Eye Hospital with a focus on precise cataract surgery, retina care and accessible, compassionate treatment for every age group, from children to seniors.",
+  bio: "Dr. Anand Manne is a trained Vitreo-Retinal Surgeon and Uvea Specialist, bringing specialist retina and inflammatory eye disease expertise to Medak. He leads Anand Super Speciality Eye Hospital with a focus on precise cataract surgery, advanced retina care and accessible, compassionate treatment for every age group, from children to seniors.",
 };
 
 export const services = [
