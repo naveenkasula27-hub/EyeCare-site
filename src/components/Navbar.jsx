@@ -3,12 +3,12 @@ import { Phone, Mail, Menu, X, Eye } from "lucide-react";
 import { business } from "../data/site";
 
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -46,7 +46,7 @@ export default function Navbar() {
           scrolled ? "bg-white/95 backdrop-blur shadow-md" : "bg-white/90 backdrop-blur"
         }`}
       >
-        <a href="#home" className="flex items-center gap-2">
+        <a href="/#home" className="flex items-center gap-2">
           <span className="grid place-items-center w-10 h-10 rounded-full bg-brand text-white">
             <Eye size={20} />
           </span>
@@ -68,7 +68,7 @@ export default function Navbar() {
 
         <div className="hidden lg:flex items-center gap-3">
           <a
-            href="#contact"
+            href="/#contact"
             className="px-5 py-2.5 rounded-full bg-accent hover:bg-accent-dark text-white font-semibold text-sm transition-colors shadow-sm"
           >
             Book Appointment
@@ -96,7 +96,7 @@ export default function Navbar() {
             ))}
           </ul>
           <a
-            href="#contact"
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-4 block text-center px-5 py-3 rounded-full bg-accent text-white font-semibold"
           >

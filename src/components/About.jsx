@@ -16,7 +16,7 @@ export default function About() {
         <Reveal className="relative">
           <div className="rounded-[2rem] overflow-hidden shadow-xl aspect-[4/5]">
             <img
-              src={img("doctor-portrait.jpg")}
+              src={img("doctor-portrait.webp")}
               alt={`${doctor.name}, ${doctor.role} at ${business.name}`}
               className="w-full h-full object-cover"
               loading="lazy"

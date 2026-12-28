@@ -1,11 +1,12 @@
+import { Link } from "react-router-dom";
 import { Eye, AtSign, Phone, Mail, MapPin } from "lucide-react";
 import { business } from "../data/site";
 
 const quickLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Footer() {
@@ -77,8 +78,19 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} {business.name}. All rights reserved.
+      <div className="border-t border-white/10 py-5 px-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-xs text-white/50">
+        <span>
+          © {new Date().getFullYear()} {business.name}. All rights reserved.
+        </span>
+        <span className="hidden sm:inline">·</span>
+        <span className="flex items-center gap-4">
+          <Link to="/privacy" className="hover:text-accent transition-colors">
+            Privacy Policy
+          </Link>
+          <Link to="/terms" className="hover:text-accent transition-colors">
+            Terms &amp; Conditions
+          </Link>
+        </span>
       </div>
     </footer>
   );

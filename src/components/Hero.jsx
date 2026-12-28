@@ -75,7 +75,7 @@ export default function Hero() {
         >
           <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5] md:aspect-square">
             <img
-              src={img("doctor-exam.jpg")}
+              src={img("doctor-exam.webp")}
               alt="Dr. Anand Manne examining a patient's eye with a slit lamp"
               className="w-full h-full object-cover"
               loading="eager"
@@ -88,7 +88,7 @@ export default function Hero() {
             className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 max-w-[220px]"
           >
             <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
-              <img src={img("doctor-portrait.jpg")} alt="" className="w-full h-full object-cover" />
+              <img src={img("doctor-portrait.webp")} alt="" className="w-full h-full object-cover" />
             </div>
             <div className="text-left">
               <p className="text-sm font-bold text-ink">Dr. Anand Manne</p>

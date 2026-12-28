@@ -1,6 +1,6 @@
 // Maps bare filenames (e.g. "surgery-1.jpg") to their built asset URL,
 // so data/site.js can reference images by name without manual imports.
-const modules = import.meta.glob("./*.jpg", { eager: true, query: "?url", import: "default" });
+const modules = import.meta.glob("./*.webp", { eager: true, query: "?url", import: "default" });
 
 const images = {};
 for (const path in modules) {

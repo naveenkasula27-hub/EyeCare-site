@@ -42,6 +42,14 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!name.trim()) {
+      setError("Please enter your name.");
+      return;
+    }
+    if (!/^[0-9]{10}$/.test(phone)) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
     if (!slot) {
       setError("Please pick a time slot.");
       return;
@@ -173,6 +181,7 @@ export default function Contact() {
                   <label className="text-sm font-medium text-ink">Full Name</label>
                   <input
                     required
+                    minLength={2}
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -185,8 +194,12 @@ export default function Contact() {
                   <input
                     required
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]{10}"
+                    title="Enter a 10-digit mobile number"
+                    maxLength={10}
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                     className="mt-1 w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand"
                     placeholder="10-digit mobile number"
                   />

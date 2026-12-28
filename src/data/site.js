@@ -61,84 +61,84 @@ export const services = [
     title: "Cataract Surgery",
     description:
       "Modern micro-incision cataract removal with lens replacement for fast visual recovery.",
-    image: "surgery-1.jpg",
+    image: "surgery-1.webp",
   },
   {
     icon: Scissors,
     title: "Laser Eye Care",
     description:
       "Advanced laser-based treatment and procedures for a range of vision correction needs.",
-    image: "surgery-2.jpg",
+    image: "surgery-2.webp",
   },
   {
     icon: ScanEye,
     title: "Retina Screening",
     description:
       "Comprehensive retina evaluation including diabetic retinopathy screening and management.",
-    image: "eye-macro-2.jpg",
+    image: "eye-macro-2.webp",
   },
   {
     icon: Activity,
     title: "Glaucoma Care",
     description:
       "Early detection and ongoing management of glaucoma to protect long-term vision.",
-    image: "autorefractor-1.jpg",
+    image: "autorefractor-1.webp",
   },
   {
     icon: Baby,
     title: "Pediatric Eye Care",
     description:
       "Gentle, thorough eye exams and vision screening designed for children and families.",
-    image: "child-eye-1.jpg",
+    image: "child-eye-1.webp",
   },
   {
     icon: Glasses,
     title: "Contact Lens & Glasses",
     description:
       "Professional contact lens fitting plus a curated range of prescription eyewear.",
-    image: "glasses-1.jpg",
+    image: "glasses-1.webp",
   },
   {
     icon: Droplet,
     title: "Eye Allergy Treatment",
     description:
       "Diagnosis and relief for seasonal and chronic eye allergies, irritation and dryness.",
-    image: "contact-lens-1.jpg",
+    image: "contact-lens-1.webp",
   },
   {
     icon: Siren,
     title: "Emergency Eye Care",
     description:
       "Prompt attention for eye injuries, sudden vision changes and urgent concerns.",
-    image: "doctor-patient-2.jpg",
+    image: "doctor-patient-2.webp",
   },
   {
     icon: Scan,
     title: "Diabetic Retinopathy",
     description:
       "Specialized screening and treatment for diabetes-related eye complications.",
-    image: "iris-2.jpg",
+    image: "iris-2.webp",
   },
   {
     icon: Stethoscope,
     title: "Comprehensive Eye Exams",
     description:
       "Full vision and eye-health checkups using modern diagnostic equipment.",
-    image: "phoropter-1.jpg",
+    image: "phoropter-1.webp",
   },
   {
     icon: Building2,
     title: "Senior Eye Care",
     description:
       "Focused care for age-related conditions, from presbyopia to cataract monitoring.",
-    image: "doctor-patient-1.jpg",
+    image: "doctor-patient-1.webp",
   },
   {
     icon: ShieldCheck,
     title: "Routine Family Checkups",
     description:
       "Preventive eye health visits for every member of the family, at every age.",
-    image: "iris-1.jpg",
+    image: "iris-1.webp",
   },
 ];
 
@@ -161,12 +161,12 @@ export const testimonials = [
 ];
 
 export const galleryImages = [
-  "reception-1.jpg",
-  "doctor-patient-1.jpg",
-  "ot-1.jpg",
-  "waiting-room-1.jpg",
-  "surgery-2.jpg",
-  "child-eye-2.jpg",
-  "autorefractor-1.jpg",
-  "glasses-2.jpg",
+  "reception-1.webp",
+  "doctor-patient-1.webp",
+  "ot-1.webp",
+  "waiting-room-1.webp",
+  "surgery-2.webp",
+  "child-eye-2.webp",
+  "autorefractor-1.webp",
+  "glasses-2.webp",
 ];
