@@ -4,6 +4,7 @@ import { galleryImages } from "../data/site";
 import { img } from "../assets/images";
 import Reveal from "./Reveal";
 import BookCTA from "./BookCTA";
+import BlurImage from "./BlurImage";
 
 export default function Gallery() {
   const [active, setActive] = useState(null);
@@ -29,11 +30,12 @@ export default function Gallery() {
                 onClick={() => setActive(i)}
                 className="group block w-full aspect-square rounded-xl overflow-hidden shadow-sm"
               >
-                <img
+                <BlurImage
+                  filename={file}
                   src={img(file)}
                   alt="Anand Super Speciality Eye Hospital facility"
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="h-full"
+                  imgClassName="transition-transform duration-500 group-hover:scale-110"
                 />
               </button>
             </Reveal>

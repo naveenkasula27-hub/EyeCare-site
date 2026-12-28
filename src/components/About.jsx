@@ -2,6 +2,7 @@ import { GraduationCap, HeartPulse, Sparkles } from "lucide-react";
 import { business, doctor } from "../data/site";
 import { img } from "../assets/images";
 import Reveal from "./Reveal";
+import BlurImage from "./BlurImage";
 
 const points = [
   { icon: GraduationCap, text: "Trained at AIIMS New Delhi & LVPEI" },
@@ -15,11 +16,11 @@ export default function About() {
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
         <Reveal className="relative">
           <div className="rounded-[2rem] overflow-hidden shadow-xl aspect-[4/5]">
-            <img
+            <BlurImage
+              filename="doctor-portrait.webp"
               src={img("doctor-portrait.webp")}
               alt={`${doctor.name}, ${doctor.role} at ${business.name}`}
-              className="w-full h-full object-cover"
-              loading="lazy"
+              className="h-full"
             />
           </div>
           <div className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-lg px-5 py-4 hidden sm:block">

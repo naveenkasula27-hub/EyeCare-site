@@ -2,6 +2,7 @@ import { services } from "../data/site";
 import { img } from "../assets/images";
 import Reveal from "./Reveal";
 import BookCTA from "./BookCTA";
+import BlurImage from "./BlurImage";
 
 export default function Services() {
   return (
@@ -27,11 +28,12 @@ export default function Services() {
               <Reveal key={s.title} delay={(i % 3) * 100}>
                 <div className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 h-full border border-gray-100 hover:-translate-y-1">
                   <div className="relative h-40 overflow-hidden">
-                    <img
+                    <BlurImage
+                      filename={s.image}
                       src={img(s.image)}
                       alt={s.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="h-full"
+                      imgClassName="transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 to-transparent" />
                     <span className="absolute bottom-3 left-4 grid place-items-center w-11 h-11 rounded-xl bg-accent text-white shadow-lg">
