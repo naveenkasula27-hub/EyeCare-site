@@ -25,8 +25,8 @@ export const business = {
   whatsapp: "919182950616",
   email: "info@anandeyehospital.in",
   address: {
-    line1: "2nd Floor, Above Swapna General Store",
-    line2: "Opp. Vaibhavam Shopping Mall, M.G. Road",
+    line1: "Brahman St, Brahman Street",
+    line2: "Pagidimari",
     line3: "Medak, Telangana 502110",
   },
   hours: [
@@ -36,7 +36,7 @@ export const business = {
   rating: { value: 4.9, count: 15 },
   promo: "Every Friday — Free Eye Checkup",
   mapsQuery: "Anand+super+speciality+eye+hospital+Medak",
-  mapsEmbedQuery: "Anand super speciality eye hospital, M.G. Road, Medak, Telangana",
+  mapsEmbedQuery: "Anand super speciality eye hospital, Brahman Street, Pagidimari, Medak, Telangana",
   instagram: "https://www.instagram.com/anand_eye_hospital_medak/",
   bookingApi: "https://booking.unitywebworks.com/api/anand-super-speciality-eye-hospital",
   stats: [
