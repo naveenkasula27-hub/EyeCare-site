@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Phone, MessageCircle, Star, CalendarHeart } from "lucide-react";
 import { business } from "../data/site";
 import { img } from "../assets/images";
@@ -20,11 +19,7 @@ export default function Hero() {
       />
 
       <div className="relative max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
+        <div className="animate-fade-up">
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-2 bg-brand/10 text-brand-dark text-sm font-semibold px-4 py-1.5 rounded-full">
               <Star size={14} className="fill-accent text-accent" />
@@ -65,14 +60,9 @@ export default function Hero() {
           <p className="mt-6 text-sm text-gray-500">
             {business.address.line2}, {business.address.line3}
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ scale: 0.92 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="relative"
-        >
+        <div className="relative animate-scale-in">
           <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5] md:aspect-square">
             <img
               src="/hero-doctor-exam.webp"
@@ -83,10 +73,8 @@ export default function Hero() {
             />
           </div>
 
-          <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 max-w-[220px]"
+          <div
+            className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 max-w-[220px] animate-float"
           >
             <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
               <img src={img("doctor-portrait.webp")} alt="" className="w-full h-full object-cover" />
@@ -95,8 +83,8 @@ export default function Hero() {
               <p className="text-sm font-bold text-ink">Dr. Anand Manne</p>
               <p className="text-xs text-gray-500">Ex-AIIMS · Ex-LVPEI</p>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );
